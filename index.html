@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Examen de Ruso A1.1</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0A1628;
+    --navy-mid: #122040;
+    --navy-light: #1E3A5F;
+    --blue: #1A56DB;
+    --blue-light: #3B82F6;
+    --blue-pale: #EFF6FF;
+    --gold: #C49A2A;
+    --gold-light: #F5E6A3;
+    --gray-100: #F8F9FA;
+    --gray-200: #E9ECEF;
+    --gray-400: #9CA3AF;
+    --gray-600: #4B5563;
+    --gray-800: #1F2937;
+    --green: #065F46;
+    --green-bg: #ECFDF5;
+    --green-border: #6EE7B7;
+    --red: #7F1D1D;
+    --red-bg: #FEF2F2;
+    --red-border: #FECACA;
+    --white: #FFFFFF;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.10), 0 2px 4px rgba(0,0,0,0.06);
+    --shadow-lg: 0 10px 30px rgba(0,0,0,0.12);
+    --radius: 8px;
+    --radius-lg: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--gray-100);
+    color: var(--gray-800);
+    min-height: 100vh;
+  }
+
+  /* ── LAYOUT ── */
+  .app { display: flex; flex-direction: column; min-height: 100vh; }
+
+  .topbar {
+    background: var(--navy);
+    color: white;
+    padding: 0 2rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+
+  .topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .topbar-logo {
+    width: 32px;
+    height: 32px;
+    background: var(--blue);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: white;
+    letter-spacing: -0.5px;
+  }
+
+  .topbar-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: white;
+    letter-spacing: 0.01em;
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .badge-level {
+    background: rgba(26,86,219,0.35);
+    color: #93C5FD;
+    border: 1px solid rgba(147,197,253,0.3);
+  }
+
+  .main { flex: 1; padding: 2rem 1rem; }
+
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  /* ── SCREENS ── */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ── CARDS ── */
+  .card {
+    background: white;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-sm);
+    padding: 2rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .card-header {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--gray-200);
+  }
+
+  .card-title {
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--gray-800);
+    margin-bottom: 4px;
+  }
+
+  .card-subtitle {
+    font-size: 13px;
+    color: var(--gray-400);
+  }
+
+  /* ── FORM ── */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-grid .form-group:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+
+  .form-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gray-600);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .form-input {
+    padding: 9px 12px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    color: var(--gray-800);
+    background: white;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    outline: none;
+  }
+
+  .form-input:focus {
+    border-color: var(--blue-light);
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+  }
+
+  .form-input.error {
+    border-color: #EF4444;
+    box-shadow: 0 0 0 3px rgba(239,68,68,0.1);
+  }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: 500;
+    font-family: 'IBM Plex Sans', sans-serif;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+    outline: none;
+  }
+
+  .btn-primary {
+    background: var(--blue);
+    color: white;
+  }
+
+  .btn-primary:hover:not(:disabled) { background: #1645B5; }
+  .btn-primary:active:not(:disabled) { transform: scale(0.98); }
+  .btn-primary:disabled {
+    background: var(--gray-200);
+    color: var(--gray-400);
+    cursor: not-allowed;
+  }
+
+  .btn-outline {
+    background: white;
+    color: var(--gray-800);
+    border: 1.5px solid var(--gray-200);
+  }
+
+  .btn-outline:hover { background: var(--gray-100); }
+
+  .btn-lg {
+    width: 100%;
+    padding: 13px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: var(--radius-lg);
+  }
+
+  /* ── EXAM META ── */
+  .exam-meta {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 1.25rem;
+  }
+
+  .meta-item {
+    background: var(--gray-100);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .meta-label { font-size: 12px; color: var(--gray-400); }
+  .meta-value {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gray-800);
+  }
+
+  /* ── ALERT ── */
+  .alert {
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .alert-info { background: var(--blue-pale); color: #1E40AF; border: 1px solid #BFDBFE; }
+  .alert-warn { background: #FFFBEB; color: #78350F; border: 1px solid #FDE68A; }
+  .alert-error { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); display: none; }
+  .alert-error.show { display: flex; }
+
+  .alert-icon { flex-shrink: 0; margin-top: 1px; font-size: 14px; }
+
+  /* ── PROGRESS ── */
+  .progress-wrap {
+    background: white;
+    border-bottom: 1px solid var(--gray-200);
+    padding: 12px 1.5rem;
+    position: sticky;
+    top: 56px;
+    z-index: 90;
+  }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .progress-label { font-size: 13px; font-weight: 500; color: var(--gray-600); }
+  .progress-count {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--blue);
+  }
+
+  .progress-track {
+    height: 4px;
+    background: var(--gray-200);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--blue);
+    border-radius: 100px;
+    transition: width 0.4s ease;
+  }
+
+  /* ── QUESTION ── */
+  .q-topic {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    background: var(--navy);
+    color: #93C5FD;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .q-text {
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--gray-800);
+    line-height: 1.55;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── OPTIONS ── */
+  .options { display: flex; flex-direction: column; gap: 10px; }
+
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 16px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all 0.15s;
+    background: white;
+    user-select: none;
+  }
+
+  .option:hover {
+    border-color: var(--blue-light);
+    background: var(--blue-pale);
+  }
+
+  .option.selected {
+    border-color: var(--blue);
+    background: var(--blue-pale);
+    box-shadow: 0 0 0 1px var(--blue);
+  }
+
+  .opt-radio {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--gray-400);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+
+  .option.selected .opt-radio {
+    border-color: var(--blue);
+    background: var(--blue);
+  }
+
+  .opt-dot {
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    display: none;
+  }
+
+  .option.selected .opt-dot { display: block; }
+
+  .opt-label {
+    font-size: 15px;
+    color: var(--gray-800);
+    line-height: 1.4;
+  }
+
+  .option.selected .opt-label {
+    color: var(--navy);
+    font-weight: 500;
+  }
+
+  /* ── EXAM FOOTER ── */
+  .exam-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--gray-200);
+  }
+
+  .footer-hint {
+    font-size: 12px;
+    color: var(--gray-400);
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,22,40,0.6);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    backdrop-filter: blur(2px);
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: var(--shadow-lg);
+    animation: modalIn 0.2s ease;
+  }
+
+  @keyframes modalIn {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .modal-icon {
+    width: 44px;
+    height: 44px;
+    background: #FEF3C7;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+
+  .modal-title {
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .modal-text {
+    font-size: 14px;
+    color: var(--gray-600);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+  }
+
+  /* ── RESULT ── */
+  .result-hero {
+    text-align: center;
+    padding: 2rem;
+    background: var(--navy);
+    border-radius: var(--radius-lg);
+    margin-bottom: 1.25rem;
+    color: white;
+  }
+
+  .result-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+
+  .status-pass { background: rgba(16,185,129,0.2); color: #6EE7B7; border: 1px solid rgba(110,231,183,0.3); }
+  .status-fail { background: rgba(239,68,68,0.2); color: #FCA5A5; border: 1px solid rgba(252,165,165,0.3); }
+
+  .result-number {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 72px;
+    font-weight: 500;
+    color: white;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .result-denom {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 1.5rem;
+  }
+
+  .result-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+
+  .stat {
+    background: rgba(255,255,255,0.08);
+    border-radius: var(--radius);
+    padding: 12px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .stat-value {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 22px;
+    font-weight: 500;
+    color: white;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── INFO TABLE ── */
+  .info-table { width: 100%; }
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--gray-200);
+    gap: 1rem;
+  }
+
+  .info-row:last-child { border-bottom: none; }
+  .info-key { font-size: 13px; color: var(--gray-400); flex-shrink: 0; }
+  .info-val { font-size: 13px; font-weight: 500; color: var(--gray-800); text-align: right; }
+
+  /* ── BREAKDOWN ── */
+  .breakdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--gray-200);
+  }
+
+  .breakdown-item:last-child { border-bottom: none; }
+
+  .breakdown-topic { font-size: 13px; color: var(--gray-800); flex: 1; }
+
+  .breakdown-bar-wrap {
+    width: 100px;
+    height: 5px;
+    background: var(--gray-200);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .breakdown-bar { height: 100%; border-radius: 100px; }
+  .bar-pass { background: #10B981; }
+  .bar-fail { background: #EF4444; }
+
+  .breakdown-pct {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    min-width: 36px;
+    text-align: right;
+  }
+
+  .breakdown-fraction { font-size: 11px; color: var(--gray-400); min-width: 32px; text-align: right; }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gray-400);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  /* ── BLOCKED ── */
+  .blocked-wrap {
+    text-align: center;
+    padding: 3rem 1.5rem;
+  }
+
+  .blocked-icon {
+    width: 64px;
+    height: 64px;
+    background: var(--red-bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.25rem;
+    font-size: 26px;
+  }
+
+  .blocked-title {
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--gray-800);
+  }
+
+  .blocked-text { font-size: 14px; color: var(--gray-400); line-height: 1.6; max-width: 320px; margin: 0 auto; }
+
+  /* ── FOOTER ── */
+  .page-footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    font-size: 12px;
+    color: var(--gray-400);
+  }
+
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--gray-200);
+    margin: 1.25rem 0;
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 480px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .topbar { padding: 0 1rem; }
+    .main { padding: 1.25rem 0.75rem; }
+    .card { padding: 1.5rem; }
+    .result-number { font-size: 56px; }
+    .exam-meta { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    .topbar, .progress-wrap { display: none !important; }
+    body { background: white; }
+    .card { box-shadow: none; border: 1px solid #ddd; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="topbar-logo">РЯ</div>
+      <span class="topbar-name">Examen de Ruso — Evaluación Oficial</span>
+    </div>
+    <div class="topbar-right">
+      <span class="badge badge-level">A1.1</span>
+    </div>
+  </header>
+
+  <!-- PROGRESS (only shown during exam) -->
+  <div class="progress-wrap" id="progress-wrap" style="display:none">
+    <div class="progress-info">
+      <span class="progress-label" id="progress-label">Pregunta 1 de 100</span>
+      <span class="progress-count" id="progress-count">1%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill" style="width:1%"></div>
+    </div>
+  </div>
+
+  <main class="main">
+    <div class="container">
+
+      <!-- ══ SCREEN: BLOCKED ══ -->
+      <div id="screen-blocked" class="screen">
+        <div class="card">
+          <div class="blocked-wrap">
+            <div class="blocked-icon">🔒</div>
+            <div class="blocked-title">Acceso bloqueado</div>
+            <p class="blocked-text">Ya has completado este examen. Solo se permite un intento por alumno. Por favor, contacta a tu docente si crees que esto es un error.</p>
+          </div>
+          <hr class="divider">
+          <div id="blocked-summary"></div>
+        </div>
+      </div>
+
+      <!-- ══ SCREEN: REGISTER ══ -->
+      <div id="screen-register" class="screen active">
+        <div class="card fade-in">
+          <div class="card-header">
+            <div class="card-title">Datos del alumno</div>
+            <div class="card-subtitle">Completa todos los campos antes de iniciar el examen.</div>
+          </div>
+
+          <div class="alert alert-warn">
+            <span class="alert-icon">⚠</span>
+            <span>Este examen <strong>solo puede realizarse una vez</strong>. Una vez iniciado, no se puede interrumpir ni repetir.</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Nombre</label>
+              <input class="form-input" id="f-nombre" placeholder="Tu nombre" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Apellido</label>
+              <input class="form-input" id="f-apellido" placeholder="Tu apellido" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Centro</label>
+              <input class="form-input" id="f-centro" placeholder="Centro educativo" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Curso / Grupo</label>
+              <input class="form-input" id="f-curso" placeholder="Ej: 1º A, Grupo B" autocomplete="off">
+            </div>
+            <div class="form-group" style="grid-column:1/-1">
+              <label class="form-label">Docente</label>
+              <input class="form-input" id="f-docente" placeholder="Nombre del/la docente" autocomplete="off">
+            </div>
+          </div>
+
+          <div id="reg-error" class="alert alert-error">
+            <span class="alert-icon">✕</span>
+            <span>Por favor, completa todos los campos antes de continuar.</span>
+          </div>
+
+          <hr class="divider">
+
+          <div class="exam-meta">
+            <div class="meta-item">
+              <span class="meta-label">Total preguntas</span>
+              <span class="meta-value">100</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Nivel</span>
+              <span class="meta-value">A1.1 básico</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Nota mínima</span>
+              <span class="meta-value">60 / 100</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Intentos</span>
+              <span class="meta-value">1 único</span>
+            </div>
+          </div>
+
+          <hr class="divider">
+
+          <button class="btn btn-primary btn-lg" onclick="startExam()">
+            Iniciar examen →
+          </button>
+        </div>
+      </div>
+
+      <!-- ══ SCREEN: EXAM ══ -->
+      <div id="screen-exam" class="screen">
+        <div class="card fade-in" id="question-card">
+          <div id="q-topic" class="q-topic">Vocabulario</div>
+          <div id="q-text" class="q-text"></div>
+          <div class="options" id="q-options"></div>
+          <div class="exam-footer">
+            <span class="footer-hint" id="footer-hint">Selecciona una respuesta</span>
+            <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()" disabled>
+              Siguiente →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ SCREEN: RESULT ══ -->
+      <div id="screen-result" class="screen">
+        <div class="result-hero fade-in">
+          <div id="result-status-badge"></div>
+          <div class="result-number" id="result-number">—</div>
+          <div class="result-denom">aciertos sobre 100</div>
+          <div class="result-stats">
+            <div class="stat">
+              <div class="stat-value" id="stat-correct" style="color:#6EE7B7">—</div>
+              <div class="stat-label">Correctas</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value" id="stat-wrong" style="color:#FCA5A5">—</div>
+              <div class="stat-label">Incorrectas</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value" id="stat-pct">—</div>
+              <div class="stat-label">Porcentaje</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">Datos del alumno</div>
+          <div id="result-student" class="info-table"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">Resultado por bloque temático</div>
+          <div id="result-breakdown"></div>
+        </div>
+
+        <div class="card" style="text-align:center;padding:1.25rem">
+          <p style="font-size:12px;color:var(--gray-400);line-height:1.6">
+            Este resultado ha sido registrado y no puede modificarse. Por favor, muestra esta pantalla a tu docente o realiza una captura.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="page-footer">
+    Evaluación oficial · Ruso como lengua extranjera · Nivel A1.1
+  </footer>
+</div>
+
+<!-- ══ MODAL: Confirm submit ══ -->
+<div class="modal-overlay" id="modal-submit">
+  <div class="modal">
+    <div class="modal-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" fill="#D97706"/>
+      </svg>
+    </div>
+    <div class="modal-title">¿Enviar el examen?</div>
+    <div class="modal-text">
+      Una vez enviado, <strong>no podrás modificar tus respuestas ni repetir el examen</strong>. ¿Estás seguro/a de que deseas finalizar?
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal('modal-submit')">Revisar respuestas</button>
+      <button class="btn btn-primary" onclick="submitExam()">Enviar examen</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+//  BANCO DE PREGUNTAS (100 preguntas A1.1)
+// ══════════════════════════════════════════════
+const QUESTIONS = [
+  // SALUDOS
+  {id:1,topic:"Saludos",text:"¿Cómo se dice 'Hola' (informal) en ruso?",opts:["Привет","Пока","Спасибо","Извините"],ans:0},
+  {id:2,topic:"Saludos",text:"¿Cómo se dice 'Adiós' (informal) en ruso?",opts:["Привет","Пока","Здравствуйте","Спасибо"],ans:1},
+  {id:3,topic:"Saludos",text:"¿Cómo se dice 'Buenos días' en ruso?",opts:["Добрый вечер","Спокойной ночи","Доброе утро","Добрый день"],ans:2},
+  {id:4,topic:"Saludos",text:"¿Cómo se dice 'Buenas tardes' en ruso?",opts:["Доброе утро","Добрый вечер","Добрый день","Спокойной ночи"],ans:2},
+  {id:5,topic:"Saludos",text:"¿Cómo se dice 'Buenas noches' (para despedirse) en ruso?",opts:["Добрый день","Добрый вечер","Доброе утро","Спокойной ночи"],ans:3},
+  {id:6,topic:"Saludos",text:"¿Cómo se dice 'Hola' (formal) en ruso?",opts:["Привет","Здравствуйте","Пока","Давай"],ans:1},
+  {id:7,topic:"Saludos",text:"¿Cómo se dice '¿Cómo estás?' (informal) en ruso?",opts:["Как вас зовут?","Как дела?","Где вы живёте?","Откуда вы?"],ans:1},
+  {id:8,topic:"Saludos",text:"¿Qué significa 'Спасибо'?",opts:["Por favor","De nada","Gracias","Perdón"],ans:2},
+  {id:9,topic:"Saludos",text:"¿Cómo se dice 'De nada' en ruso?",opts:["Спасибо","Пожалуйста","Извините","Простите"],ans:1},
+  {id:10,topic:"Saludos",text:"¿Cómo se dice 'Perdón / Disculpe' en ruso?",opts:["Спасибо","Пожалуйста","Извините","Привет"],ans:2},
+  // PRONOMBRES
+  {id:11,topic:"Pronombres",text:"¿Cómo se dice 'yo' en ruso?",opts:["Ты","Он","Я","Мы"],ans:2},
+  {id:12,topic:"Pronombres",text:"¿Cómo se dice 'tú' en ruso?",opts:["Я","Ты","Вы","Они"],ans:1},
+  {id:13,topic:"Pronombres",text:"¿Cómo se dice 'él' en ruso?",opts:["Она","Оно","Он","Они"],ans:2},
+  {id:14,topic:"Pronombres",text:"¿Cómo se dice 'ella' en ruso?",opts:["Он","Оно","Они","Она"],ans:3},
+  {id:15,topic:"Pronombres",text:"¿Cómo se dice 'nosotros' en ruso?",opts:["Они","Мы","Вы","Он"],ans:1},
+  {id:16,topic:"Pronombres",text:"¿Cómo se dice 'vosotros / usted' (formal) en ruso?",opts:["Ты","Они","Вы","Мы"],ans:2},
+  {id:17,topic:"Pronombres",text:"¿Cómo se dice 'ellos / ellas' en ruso?",opts:["Они","Вы","Мы","Оно"],ans:0},
+  {id:18,topic:"Pronombres",text:"¿Cómo se dice 'ello' (género neutro) en ruso?",opts:["Он","Она","Оно","Они"],ans:2},
+  // NÚMEROS
+  {id:19,topic:"Números",text:"¿Cómo se dice 'uno' en ruso?",opts:["Два","Три","Один","Четыре"],ans:2},
+  {id:20,topic:"Números",text:"¿Cómo se dice 'dos' en ruso?",opts:["Один","Два","Три","Пять"],ans:1},
+  {id:21,topic:"Números",text:"¿Cómo se dice 'tres' en ruso?",opts:["Два","Три","Четыре","Шесть"],ans:1},
+  {id:22,topic:"Números",text:"¿Cómo se dice 'cuatro' en ruso?",opts:["Три","Пять","Четыре","Шесть"],ans:2},
+  {id:23,topic:"Números",text:"¿Cómo se dice 'cinco' en ruso?",opts:["Четыре","Шесть","Семь","Пять"],ans:3},
+  {id:24,topic:"Números",text:"¿Cómo se dice 'seis' en ruso?",opts:["Пять","Шесть","Семь","Восемь"],ans:1},
+  {id:25,topic:"Números",text:"¿Cómo se dice 'siete' en ruso?",opts:["Шесть","Восемь","Семь","Девять"],ans:2},
+  {id:26,topic:"Números",text:"¿Cómo se dice 'ocho' en ruso?",opts:["Семь","Девять","Восемь","Десять"],ans:2},
+  {id:27,topic:"Números",text:"¿Cómo se dice 'nueve' en ruso?",opts:["Восемь","Девять","Десять","Одиннадцать"],ans:1},
+  {id:28,topic:"Números",text:"¿Cómo se dice 'diez' en ruso?",opts:["Девять","Одиннадцать","Двенадцать","Десять"],ans:3},
+  {id:29,topic:"Números",text:"¿Cómo se dice 'once' en ruso?",opts:["Десять","Двенадцать","Одиннадцать","Тринадцать"],ans:2},
+  {id:30,topic:"Números",text:"¿Cómo se dice 'veinte' en ruso?",opts:["Десять","Тридцать","Двадцать","Пятнадцать"],ans:2},
+  // GÉNERO GRAMATICAL
+  {id:31,topic:"Género",text:"¿Cuál es el género gramatical de 'книга' (libro)?",opts:["Masculino","Femenino","Neutro","No tiene género"],ans:1},
+  {id:32,topic:"Género",text:"¿Cuál es el género gramatical de 'стол' (mesa)?",opts:["Femenino","Neutro","Masculino","Ninguno"],ans:2},
+  {id:33,topic:"Género",text:"¿Cuál es el género gramatical de 'окно' (ventana)?",opts:["Masculino","Femenino","Neutro","Variable"],ans:2},
+  {id:34,topic:"Género",text:"Las palabras rusas terminadas en '-а' suelen ser de género...",opts:["Masculino","Neutro","Femenino","Indeterminado"],ans:2},
+  {id:35,topic:"Género",text:"Las palabras rusas terminadas en '-о' o '-е' suelen ser de género...",opts:["Masculino","Femenino","Neutro","Variable"],ans:2},
+  {id:36,topic:"Género",text:"¿Cuál es el género de 'брат' (hermano)?",opts:["Femenino","Neutro","Masculino","Ninguno"],ans:2},
+  {id:37,topic:"Género",text:"¿Cuál es el género de 'сестра' (hermana)?",opts:["Masculino","Femenino","Neutro","Variable"],ans:1},
+  // VERBOS
+  {id:38,topic:"Verbos",text:"¿Cuál es el infinitivo del verbo 'ser / estar' en ruso?",opts:["Иметь","Жить","Быть","Знать"],ans:2},
+  {id:39,topic:"Verbos",text:"¿Cómo se conjuga 'говорить' (hablar) para 'yo hablo'?",opts:["Говоришь","Говорит","Говорю","Говорим"],ans:2},
+  {id:40,topic:"Verbos",text:"¿Cómo se conjuga 'говорить' para 'tú hablas'?",opts:["Говорю","Говоришь","Говорит","Говорите"],ans:1},
+  {id:41,topic:"Verbos",text:"¿Cómo se conjuga 'жить' (vivir) para 'yo vivo'?",opts:["Живёшь","Живу","Живёт","Живём"],ans:1},
+  {id:42,topic:"Verbos",text:"¿Cuál es la forma correcta de 'читать' (leer) para 'él lee'?",opts:["Читаю","Читаешь","Читает","Читаем"],ans:2},
+  {id:43,topic:"Verbos",text:"¿Cómo se dice 'yo quiero' (хотеть) en ruso?",opts:["Хочешь","Хочет","Хочу","Хотим"],ans:2},
+  {id:44,topic:"Verbos",text:"¿Cómo se dice 'yo trabajo' (работать) en ruso?",opts:["Работаешь","Работаю","Работает","Работаем"],ans:1},
+  {id:45,topic:"Verbos",text:"¿Cómo se dice 'yo estudio' (учиться) en ruso?",opts:["Учишься","Учится","Учусь","Учимся"],ans:2},
+  // VOCABULARIO BÁSICO
+  {id:46,topic:"Vocabulario",text:"¿Cómo se dice 'casa' en ruso?",opts:["Стол","Дом","Школа","Город"],ans:1},
+  {id:47,topic:"Vocabulario",text:"¿Cómo se dice 'escuela' en ruso?",opts:["Университет","Дом","Школа","Магазин"],ans:2},
+  {id:48,topic:"Vocabulario",text:"¿Cómo se dice 'libro' en ruso?",opts:["Тетрадь","Ручка","Книга","Стол"],ans:2},
+  {id:49,topic:"Vocabulario",text:"¿Cómo se dice 'mesa' en ruso?",opts:["Стул","Стол","Окно","Дверь"],ans:1},
+  {id:50,topic:"Vocabulario",text:"¿Cómo se dice 'silla' en ruso?",opts:["Стол","Стул","Кровать","Шкаф"],ans:1},
+  {id:51,topic:"Vocabulario",text:"¿Cómo se dice 'agua' en ruso?",opts:["Молоко","Чай","Вода","Сок"],ans:2},
+  {id:52,topic:"Vocabulario",text:"¿Cómo se dice 'pan' en ruso?",opts:["Суп","Хлеб","Мясо","Рыба"],ans:1},
+  {id:53,topic:"Vocabulario",text:"¿Cómo se dice 'leche' en ruso?",opts:["Вода","Сок","Чай","Молоко"],ans:3},
+  {id:54,topic:"Vocabulario",text:"¿Cómo se dice 'madre' en ruso?",opts:["Папа","Брат","Мама","Сестра"],ans:2},
+  {id:55,topic:"Vocabulario",text:"¿Cómo se dice 'padre' en ruso?",opts:["Мама","Папа","Сын","Дочь"],ans:1},
+  {id:56,topic:"Vocabulario",text:"¿Cómo se dice 'hermano' en ruso?",opts:["Сестра","Брат","Сын","Дядя"],ans:1},
+  {id:57,topic:"Vocabulario",text:"¿Cómo se dice 'hermana' en ruso?",opts:["Брат","Дочь","Сестра","Тётя"],ans:2},
+  {id:58,topic:"Vocabulario",text:"¿Cómo se dice 'ciudad' en ruso?",opts:["Деревня","Страна","Город","Улица"],ans:2},
+  {id:59,topic:"Vocabulario",text:"¿Cómo se dice 'calle' en ruso?",opts:["Дорога","Улица","Площадь","Парк"],ans:1},
+  {id:60,topic:"Vocabulario",text:"¿Cómo se dice 'perro' en ruso?",opts:["Кошка","Птица","Собака","Рыба"],ans:2},
+  {id:61,topic:"Vocabulario",text:"¿Cómo se dice 'gato' en ruso?",opts:["Собака","Кошка","Лошадь","Птица"],ans:1},
+  {id:62,topic:"Vocabulario",text:"¿Cómo se dice 'teléfono' en ruso?",opts:["Телевизор","Компьютер","Телефон","Радио"],ans:2},
+  {id:63,topic:"Vocabulario",text:"¿Cómo se dice 'amigo / amiga' en ruso?",opts:["Сосед","Друг","Коллега","Знакомый"],ans:1},
+  {id:64,topic:"Vocabulario",text:"¿Cómo se dice 'grande' en ruso?",opts:["Маленький","Новый","Большой","Старый"],ans:2},
+  {id:65,topic:"Vocabulario",text:"¿Cómo se dice 'pequeño' en ruso?",opts:["Большой","Маленький","Молодой","Высокий"],ans:1},
+  {id:66,topic:"Vocabulario",text:"¿Cómo se dice 'bueno' en ruso?",opts:["Плохой","Новый","Хороший","Старый"],ans:2},
+  {id:67,topic:"Vocabulario",text:"¿Cómo se dice 'malo' en ruso?",opts:["Хороший","Плохой","Красивый","Умный"],ans:1},
+  {id:68,topic:"Vocabulario",text:"¿Cómo se dice 'nuevo' en ruso?",opts:["Старый","Новый","Чистый","Красивый"],ans:1},
+  {id:69,topic:"Vocabulario",text:"¿Cómo se dice 'viejo' en ruso?",opts:["Новый","Молодой","Старый","Быстрый"],ans:2},
+  {id:70,topic:"Vocabulario",text:"¿Cómo se dice 'rápido' en ruso?",opts:["Медленный","Тихий","Громкий","Быстрый"],ans:3},
+  // COLORES
+  {id:71,topic:"Colores",text:"¿Cómo se dice 'rojo' en ruso?",opts:["Синий","Зелёный","Красный","Белый"],ans:2},
+  {id:72,topic:"Colores",text:"¿Cómo se dice 'azul' en ruso?",opts:["Красный","Синий","Жёлтый","Чёрный"],ans:1},
+  {id:73,topic:"Colores",text:"¿Cómo se dice 'verde' en ruso?",opts:["Синий","Белый","Красный","Зелёный"],ans:3},
+  {id:74,topic:"Colores",text:"¿Cómo se dice 'blanco' en ruso?",opts:["Чёрный","Белый","Серый","Розовый"],ans:1},
+  {id:75,topic:"Colores",text:"¿Cómo se dice 'negro' en ruso?",opts:["Белый","Серый","Чёрный","Синий"],ans:2},
+  {id:76,topic:"Colores",text:"¿Cómo se dice 'amarillo' en ruso?",opts:["Оранжевый","Зелёный","Синий","Жёлтый"],ans:3},
+  // DÍAS DE LA SEMANA
+  {id:77,topic:"Días",text:"¿Cómo se dice 'lunes' en ruso?",opts:["Вторник","Среда","Понедельник","Четверг"],ans:2},
+  {id:78,topic:"Días",text:"¿Cómo se dice 'martes' en ruso?",opts:["Понедельник","Вторник","Среда","Пятница"],ans:1},
+  {id:79,topic:"Días",text:"¿Cómo se dice 'miércoles' en ruso?",opts:["Вторник","Четверг","Среда","Суббота"],ans:2},
+  {id:80,topic:"Días",text:"¿Cómo se dice 'jueves' en ruso?",opts:["Среда","Четверг","Пятница","Воскресенье"],ans:1},
+  {id:81,topic:"Días",text:"¿Cómo se dice 'viernes' en ruso?",opts:["Четверг","Суббота","Пятница","Воскресенье"],ans:2},
+  {id:82,topic:"Días",text:"¿Cómo se dice 'sábado' en ruso?",opts:["Пятница","Суббота","Воскресенье","Понедельник"],ans:1},
+  {id:83,topic:"Días",text:"¿Cómo se dice 'domingo' en ruso?",opts:["Суббота","Пятница","Понедельник","Воскресенье"],ans:3},
+  // MESES
+  {id:84,topic:"Meses",text:"¿Cómo se dice 'enero' en ruso?",opts:["Февраль","Декабрь","Март","Январь"],ans:3},
+  {id:85,topic:"Meses",text:"¿Cómo se dice 'febrero' en ruso?",opts:["Январь","Февраль","Март","Апрель"],ans:1},
+  {id:86,topic:"Meses",text:"¿Cómo se dice 'marzo' en ruso?",opts:["Февраль","Апрель","Март","Май"],ans:2},
+  {id:87,topic:"Meses",text:"¿Cómo se dice 'junio' en ruso?",opts:["Май","Июль","Июнь","Август"],ans:2},
+  {id:88,topic:"Meses",text:"¿Cómo se dice 'diciembre' en ruso?",opts:["Ноябрь","Октябрь","Декабрь","Сентябрь"],ans:2},
+  // FRASES COTIDIANAS
+  {id:89,topic:"Frases",text:"¿Cómo se dice 'Me llamo...' en ruso?",opts:["Мне нравится...","Я живу в...","Меня зовут...","Я хочу..."],ans:2},
+  {id:90,topic:"Frases",text:"¿Cómo se dice '¿Cómo te llamas?' en ruso?",opts:["Как дела?","Как тебя зовут?","Где ты живёшь?","Сколько тебе лет?"],ans:1},
+  {id:91,topic:"Frases",text:"¿Cómo se dice 'Tengo... años' en ruso?",opts:["Я хочу... лет","Мне... лет","Я живу... лет","У меня... лет"],ans:1},
+  {id:92,topic:"Frases",text:"¿Cómo se dice 'Soy de España' en ruso?",opts:["Я живу в Испании","Я из Испании","Я в Испании","Мне нравится Испания"],ans:1},
+  {id:93,topic:"Frases",text:"¿Cómo se dice 'Vivo en Madrid' en ruso?",opts:["Я из Мадрида","Я в Мадриде","Я живу в Мадриде","Мне нравится Мадрид"],ans:2},
+  {id:94,topic:"Frases",text:"¿Cómo se dice 'No entiendo' en ruso?",opts:["Я не говорю","Я не знаю","Я не понимаю","Я не хочу"],ans:2},
+  {id:95,topic:"Frases",text:"¿Cómo se dice '¿Hablas ruso?' en ruso?",opts:["Ты знаешь русский?","Ты говоришь по-русски?","Ты понимаешь русский?","Ты читаешь по-русски?"],ans:1},
+  {id:96,topic:"Frases",text:"¿Cómo se dice 'Habla más despacio, por favor' en ruso?",opts:["Говорите громче, пожалуйста","Говорите медленнее, пожалуйста","Говорите тише, пожалуйста","Говорите быстрее, пожалуйста"],ans:1},
+  {id:97,topic:"Frases",text:"¿Cómo se dice 'Mucho gusto' al presentarse en ruso?",opts:["Как дела?","Очень приятно","До свидания","Спокойной ночи"],ans:1},
+  // GRAMÁTICA
+  {id:98,topic:"Gramática",text:"En ruso, ¿qué terminación indica el plural de muchos sustantivos masculinos?",opts:["-о","-ы / -и","-е","-а"],ans:1},
+  {id:99,topic:"Gramática",text:"¿Cómo se forma el negativo en ruso?",opts:["Без + verbo","Не + verbo","Нет + verbo","Ни + verbo"],ans:1},
+  {id:100,topic:"Gramática",text:"¿Qué palabra se usa para expresar 'hay / existe' en ruso?",opts:["Был","Есть","Быть","Будет"],ans:1}
+];
+
+// ══════════════════════════════════════════════
+//  ESTADO
+// ══════════════════════════════════════════════
+const STORAGE_KEY = 'ruso_a1_exam_v2';
+
+let state = {
+  currentQ: 0,
+  answers: new Array(100).fill(null),
+  studentData: null,
+  submitted: false,
+  startTime: null
+};
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+
+function loadState() {
+  try {
+    const s = localStorage.getItem(STORAGE_KEY);
+    if (s) { state = Object.assign(state, JSON.parse(s)); return true; }
+  } catch(e) {}
+  return false;
+}
+
+// ══════════════════════════════════════════════
+//  INICIALIZACIÓN
+// ══════════════════════════════════════════════
+function init() {
+  const hasState = loadState();
+  if (hasState && state.submitted) {
+    showBlockedOrResult();
+  } else if (hasState && state.studentData) {
+    showScreen('exam');
+    renderQuestion();
+  } else {
+    showScreen('register');
+  }
+}
+
+function showBlockedOrResult() {
+  showScreen('result');
+  renderResult();
+}
+
+// ══════════════════════════════════════════════
+//  NAVEGACIÓN DE PANTALLAS
+// ══════════════════════════════════════════════
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + id).classList.add('active');
+  const progressWrap = document.getElementById('progress-wrap');
+  progressWrap.style.display = id === 'exam' ? 'block' : 'none';
+}
+
+// ══════════════════════════════════════════════
+//  REGISTRO
+// ══════════════════════════════════════════════
+function startExam() {
+  const fields = ['nombre','apellido','centro','curso','docente'];
+  const data = {};
+  let valid = true;
+  fields.forEach(f => {
+    const el = document.getElementById('f-' + f);
+    const v = el.value.trim();
+    if (!v) { valid = false; el.classList.add('error'); }
+    else { el.classList.remove('error'); }
+    data[f] = v;
+  });
+  if (!valid) {
+    document.getElementById('reg-error').classList.add('show');
+    return;
+  }
+  document.getElementById('reg-error').classList.remove('show');
+  state.studentData = data;
+  state.currentQ = 0;
+  state.answers = new Array(100).fill(null);
+  state.submitted = false;
+  state.startTime = new Date().toISOString();
+  saveState();
+  showScreen('exam');
+  renderQuestion();
+}
+
+// ══════════════════════════════════════════════
+//  EXAMEN
+// ══════════════════════════════════════════════
+function renderQuestion() {
+  const q = QUESTIONS[state.currentQ];
+  const total = QUESTIONS.length;
+  const num = state.currentQ + 1;
+  const pct = Math.round((num / total) * 100);
+
+  // Barra de progreso
+  document.getElementById('progress-label').textContent = `Pregunta ${num} de ${total}`;
+  document.getElementById('progress-count').textContent = pct + '%';
+  document.getElementById('progress-fill').style.width = pct + '%';
+
+  // Pregunta
+  document.getElementById('q-topic').textContent = q.topic;
+  document.getElementById('q-text').textContent = `${num}. ${q.text}`;
+
+  // Opciones
+  const container = document.getElementById('q-options');
+  container.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const div = document.createElement('div');
+    div.className = 'option' + (state.answers[state.currentQ] === i ? ' selected' : '');
+    div.innerHTML = `
+      <div class="opt-radio">
+        <div class="opt-dot"></div>
+      </div>
+      <span class="opt-label">${opt}</span>`;
+    div.addEventListener('click', () => selectOption(i));
+    container.appendChild(div);
+  });
+
+  // Botón siguiente
+  const btnNext = document.getElementById('btn-next');
+  const isLast = state.currentQ === total - 1;
+  btnNext.disabled = state.answers[state.currentQ] === null;
+  btnNext.textContent = isLast ? 'Enviar examen ✓' : 'Siguiente →';
+  document.getElementById('footer-hint').textContent =
+    state.answers[state.currentQ] !== null ? '' : 'Selecciona una respuesta para continuar';
+
+  // Animar
+  const card = document.getElementById('question-card');
+  card.classList.remove('fade-in');
+  void card.offsetWidth;
+  card.classList.add('fade-in');
+}
+
+function selectOption(idx) {
+  state.answers[state.currentQ] = idx;
+  saveState();
+  renderQuestion();
+}
+
+function nextQuestion() {
+  if (state.answers[state.currentQ] === null) return;
+  if (state.currentQ === QUESTIONS.length - 1) {
+    openModal('modal-submit');
+  } else {
+    state.currentQ++;
+    saveState();
+    renderQuestion();
+  }
+}
+
+// ══════════════════════════════════════════════
+//  MODAL
+// ══════════════════════════════════════════════
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+// ══════════════════════════════════════════════
+//  ENVÍO Y RESULTADOS
+// ══════════════════════════════════════════════
+function submitExam() {
+  closeModal('modal-submit');
+  state.submitted = true;
+  state.endTime = new Date().toISOString();
+  saveState();
+  renderResult();
+  showScreen('result');
+}
+
+function renderResult() {
+  let correct = 0;
+  const topicStats = {};
+
+  QUESTIONS.forEach((q, i) => {
+    if (!topicStats[q.topic]) topicStats[q.topic] = { correct: 0, total: 0 };
+    topicStats[q.topic].total++;
+    if (state.answers[i] === q.ans) {
+      correct++;
+      topicStats[q.topic].correct++;
+    }
+  });
+
+  const pct = correct;
+  const passed = correct >= 60;
+
+  document.getElementById('result-number').textContent = correct;
+  document.getElementById('stat-correct').textContent = correct;
+  document.getElementById('stat-wrong').textContent = 100 - correct;
+  document.getElementById('stat-pct').textContent = pct + '%';
+
+  const badge = document.getElementById('result-status-badge');
+  badge.innerHTML = passed
+    ? '<span class="result-status status-pass">✓ Aprobado</span>'
+    : '<span class="result-status status-fail">✗ No aprobado</span>';
+
+  const sd = state.studentData;
+  const rows = [
+    ['Nombre completo', sd.nombre + ' ' + sd.apellido],
+    ['Centro educativo', sd.centro],
+    ['Curso / Grupo', sd.curso],
+    ['Docente', sd.docente],
+    ['Nivel evaluado', 'Ruso A1.1'],
+    ['Nota mínima', '60 / 100'],
+    ['Calificación', correct + ' / 100 (' + pct + '%)']
+  ];
+  document.getElementById('result-student').innerHTML = rows.map(([k, v]) =>
+    `<div class="info-row"><span class="info-key">${k}</span><span class="info-val">${v}</span></div>`
+  ).join('');
+
+  const bd = document.getElementById('result-breakdown');
+  bd.innerHTML = Object.entries(topicStats).map(([topic, s]) => {
+    const p = Math.round((s.correct / s.total) * 100);
+    const pass = p >= 60;
+    return `
+      <div class="breakdown-item">
+        <span class="breakdown-topic">${topic}</span>
+        <div class="breakdown-bar-wrap">
+          <div class="breakdown-bar ${pass ? 'bar-pass' : 'bar-fail'}" style="width:${p}%"></div>
+        </div>
+        <span class="breakdown-pct" style="color:${pass ? '#059669' : '#DC2626'}">${p}%</span>
+        <span class="breakdown-fraction">${s.correct}/${s.total}</span>
+      </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════════
+//  INPUTS: remove error on typing
+// ══════════════════════════════════════════════
+['nombre','apellido','centro','curso','docente'].forEach(id => {
+  const el = document.getElementById('f-' + id);
+  if (el) el.addEventListener('input', () => el.classList.remove('error'));
+});
+
+// Bloquear tecla Back durante examen (básico)
+window.addEventListener('popstate', (e) => {
+  if (state.studentData && !state.submitted) {
+    history.pushState(null, '', location.href);
+  }
+});
+history.pushState(null, '', location.href);
+
+// ══ INIT ══
+init();
+</script>
+</body>
+</html>
